@@ -1,0 +1,226 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.8in,headheight=15pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,tabularx,array,enumitem,xcolor,fancyhdr,hyperref,listings,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{HTML}{142F50}
+\definecolor{redaccent}{HTML}{9C2934}
+\definecolor{ink}{HTML}{25313D}
+\definecolor{pale}{HTML}{EFF3F7}
+\definecolor{muted}{HTML}{536474}
+\hypersetup{colorlinks=true,urlcolor=navy,linkcolor=navy,pdftitle={GitHub and VS Code for Discrete Mathematics},pdfauthor={Dr. Tosh Shahrtash}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{muted}{MTH 253 \;|\; Discrete Mathematics}}
+\rhead{\small\textcolor{muted}{Spring 2027}}
+\lfoot{\small\textcolor{muted}{Dr. Tosh Shahrtash \;\textbullet\; Penn College}}
+\rfoot{\small\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=4pt}
+\newcommand{\sect}[1]{\par\vspace{7pt}{\Large\bfseries\color{navy}#1}\par\vspace{2pt}}
+\newcommand{\subsect}[1]{\par\vspace{5pt}{\bfseries\color{navy}#1}\par\vspace{1pt}}
+\newcommand{\key}[1]{\texttt{#1}}
+\newcommand{\note}[2]{\par\smallskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{\color{navy}#1} #2}}\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\lstset{basicstyle=\small\ttfamily,backgroundcolor=\color{pale},frame=none,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,xleftmargin=6pt,xrightmargin=6pt,aboveskip=5pt,belowskip=5pt,commentstyle=\color{muted},keywordstyle=\color{navy}\bfseries}
+\begin{document}
+{\small\bfseries\color{redaccent} MATH MADE BY HAND}\par
+{\huge\bfseries\color{navy} GitHub \& VS Code}\par
+{\Large A practical guide for mathematical computing}\par
+{\small Dr. Tosh Shahrtash \;\textbullet\; Pennsylvania College of Technology}
+\vspace{3pt}\par\textcolor{navy}{\rule{\linewidth}{1pt}}
+This guide shows how to create a mathematical notebook, keep a record of its development, and share it through GitHub. No prior experience with Git is assumed. Instructions use Windows and VS Code.
+\sect{1. Understand the tools}
+\begin{tabularx}{\linewidth}{@{}p{1.43in}Y@{}}
+\toprule
+\textbf{Tool or term} & \textbf{What it does}\\ \midrule
+Git & Tracks changes to files and records their version history.\\
+GitHub & Hosts Git repositories online so you can access and share them.\\
+VS Code & Your local editor for notebooks, Markdown, Python, and Git operations.\\
+Repository (repo) & A project folder with files and Git history.\\
+Jupyter notebook & An \key{.ipynb} file combining explanation, mathematics, executable code, and saved outputs.\\
+\bottomrule
+\end{tabularx}
+\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[node distance=1.15in,>=Latex, every node/.style={font=\small}]
+\node[draw=navy,fill=pale,rounded corners=2pt,minimum width=2.15in,minimum height=0.64in,align=center] (local) {\textbf{Your computer}\\VS Code + local Git repository};
+\node[draw=navy,fill=pale,rounded corners=2pt,minimum width=2.15in,minimum height=0.64in,align=center,right=of local] (remote) {\textbf{GitHub}\\Online repository};
+\draw[->,thick,navy] ([yshift=8pt]local.east) -- node[above]{Push} ([yshift=8pt]remote.west);
+\draw[->,thick,navy] ([yshift=-8pt]remote.west) -- node[below]{Pull} ([yshift=-8pt]local.east);
+\end{tikzpicture}
+\end{center}
+\sect{2. Prepare your computer and account}
+\begin{enumerate}
+\item Create a free account at \href{https://github.com}{github.com} and verify your email. Choose a username you are comfortable using professionally.
+\item Install \href{https://git-scm.com/downloads}{Git}, \href{https://code.visualstudio.com/}{VS Code}, and \href{https://www.python.org/downloads/}{Python} if they are not already installed. In VS Code, install Microsoft's Python and Jupyter extensions using \key{Ctrl+Shift+X}.
+\item In VS Code, open \textbf{Terminal $\to$ New Terminal} and run \key{git --version} to check that Git is available. Restart VS Code after installation if needed.
+\end{enumerate}
+\subsect{If Git asks for your identity}
+Set your commit author once using the terminal. Replace the examples with your own name and a verified GitHub email (or your GitHub-provided no-reply address for privacy).
+\begin{lstlisting}
+git config --global user.name "Your Name"
+git config --global user.email "your-email@example.com"
+\end{lstlisting}
+\note{Course example:}{The instructor's public repository is \href{https://github.com/Tosh007/Discrete-Mathematics}{Tosh007/Discrete-Mathematics}. Create your own repository for practice rather than trying to push to the instructor's repository.}
+\newpage
+\sect{3. Set up your GitHub profile and repository}
+\subsect{Your professional profile (one-time setup)}
+\begin{enumerate}
+\item Click your avatar on GitHub, select \textbf{Settings}, then \textbf{Public profile}. Add your name, a short bio, and optionally a photograph, website, and affiliation. Click \textbf{Update profile}.
+\item Optional: create a public repository with exactly the same name as your username, and add a \key{README.md}. GitHub displays this README on your profile. Use it to introduce your interests and projects.
+\item To showcase projects, return to your profile and choose \textbf{Customize your pins}. Select up to six public repositories or gists, then save.
+\end{enumerate}
+\subsect{Create a course or practice repository}
+On GitHub, click the \textbf{+} menu at the top right and select \textbf{New repository}, or visit \href{https://github.com/new}{github.com/new}.
+\begin{tabularx}{\linewidth}{@{}p{1.6in}Y@{}}
+\toprule
+\textbf{Setting} & \textbf{Example}\\ \midrule
+Owner & Your own GitHub account\\
+Repository name & \key{Discrete-Mathematics}\\
+Description & Mathematical investigations, notebooks, and computational explorations.\\
+Visibility & Private for coursework unless public sharing is appropriate and permitted.\\
+Add a README & On (creates the initial project introduction).\\
+.gitignore / License & Leave unset for this exercise; revisit as your project grows.\\
+\bottomrule
+\end{tabularx}
+\smallskip
+Click \textbf{Create repository}. Your new repository has a main branch and an initial commit.
+\sect{4. Clone the repository into VS Code}
+\begin{enumerate}
+\item On your repository page, click the green \textbf{Code} button, select \textbf{HTTPS}, and copy the URL.
+\item In Windows File Explorer, choose or create a parent folder for your repositories, for example \verb|D:\GitHub| or a \key{GitHub} folder inside Documents.
+\item Open VS Code. Press \key{Ctrl+Shift+P}, type \key{Git: Clone}, and select that command. Paste your copied repository URL and press Enter.
+\item Select your parent folder. Git creates the individual repository folder automatically. When VS Code asks whether to open it, choose \textbf{Open}. Sign in to GitHub if prompted; trust only folders you know are safe.
+\end{enumerate}
+\note{Clone only once per local copy.}{When returning to the project, use \textbf{File $\to$ Open Folder} and select the existing repository folder. You do not need to clone it again.}
+\newpage
+\sect{5. Create and save a mathematical notebook}
+In VS Code, open Explorer with \key{Ctrl+Shift+E}. Right-click your repository folder, choose \textbf{New File}, and name it \key{01-Introduction.ipynb}. Select a Python kernel when prompted; install \key{ipykernel} if VS Code requests it.
+
+\subsect{Markdown cell: introduce the investigation}
+Click \textbf{+ Markdown} and enter the following. Markdown is also used in README files; dollar signs delimit mathematical notation.
+\begin{lstlisting}
+#### A first investigation: the sum of integers
+
+Is the sum of the first $n$ positive integers always
+
+$$
+1+2+\cdots+n=\frac{n(n+1)}{2}?
+$$
+
+Use Python to test the conjecture for several values of $n$.
+\end{lstlisting}
+\subsect{Code cell: test the conjecture}
+Click \textbf{+ Code}. The plan is to choose several values of $n$, compute the sum directly, and compare it with the proposed formula.
+\begin{lstlisting}[language=Python]
+for n in range(1, 6):  # Test n = 1, 2, 3, 4, 5
+    total = sum(range(1, n + 1))  # Add 1 through n
+    formula = n * (n + 1) // 2  # Evaluate the formula
+    print(n, total, total == formula)  # Compare results
+\end{lstlisting}
+Run the cell with \key{Shift+Enter}, or use its Run button. You should obtain sums $1,3,6,10,15$, with \key{True} for each comparison. Testing five examples supports the conjecture but does not prove it for every positive integer.
+\subsect{Save your work}
+Press \key{Ctrl+S}. A white dot on an editor tab indicates unsaved edits; it should disappear after saving. Saving writes the notebook to your local disk, including any stored outputs. It does not create a Git commit or upload anything.
+\sect{6. Publish in three steps}
+\begin{center}
+\begin{tikzpicture}[node distance=0.27in,>=Latex,every node/.style={font=\small}]
+\node[fill=navy,text=white,rounded corners=2pt,minimum width=1.85in,minimum height=0.58in,align=center] (a) {\textbf{1. Stage}\\Select changes};
+\node[fill=navy,text=white,rounded corners=2pt,minimum width=1.85in,minimum height=0.58in,align=center,right=of a] (b) {\textbf{2. Commit}\\Record a version};
+\node[fill=navy,text=white,rounded corners=2pt,minimum width=1.85in,minimum height=0.58in,align=center,right=of b] (c) {\textbf{3. Sync}\\Share with GitHub};
+\draw[->,thick,navy] (a) -- (b);\draw[->,thick,navy] (b) -- (c);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item \textbf{Stage.} Press \key{Ctrl+Shift+G}. Under Changes, click the \textbf{+} beside your notebook. It moves to Staged Changes. Review the files before staging them.
+\item \textbf{Commit.} Enter a meaningful message, such as \key{Add first mathematical investigation}, then click \textbf{Commit}. This records a snapshot locally.
+\item \textbf{Sync.} Click \textbf{Sync Changes}. Confirm if asked. Sync retrieves remote changes and pushes local commits. If a conflict or error appears, stop and ask for help rather than force-pushing.
+\end{enumerate}
+\newpage
+\sect{7. Read the Git interface}
+\begin{tabularx}{\linewidth}{@{}p{1.5in}Y@{}}
+\toprule
+\textbf{Indicator} & \textbf{Meaning}\\ \midrule
+\key{U} (Untracked) & A new file that Git has not yet started tracking.\\
+\key{M} (Modified) & A tracked file has changed.\\
+\key{A} (Added) & A new file has been staged for a commit.\\
+Staged Changes & Changes selected for the next commit.\\
+\key{main} & Your primary local branch.\\
+\key{origin/main} & Git's local record of the remote main branch.\\
+$1\uparrow$ / $1\downarrow$ & One outgoing / incoming commit, respectively.\\
+\bottomrule
+\end{tabularx}
+\subsect{Verify your publication}
+Return to your repository on GitHub, refresh the page, and open the notebook. GitHub displays a static rendering of Markdown, code, and saved outputs; it does not execute the Python cells. Use VS Code or another Jupyter environment to run them.
+\sect{8. Make a useful README}
+A \key{README.md} file is the introduction and guide to a repository. The \key{.md} extension means Markdown. Unlike a notebook, a README does not execute Python. It can link to your notebooks and explain the purpose of your work.
+
+In VS Code, click \key{README.md} in Explorer and replace its contents with a short introduction such as:
+\begin{lstlisting}
+# Discrete Mathematics Portfolio
+
+Mathematical reasoning, computation, and proof.
+
+## Investigations
+
+- [First investigation](01-Introduction.ipynb)
+
+## Tools
+
+Python, Jupyter, LaTeX, and GitHub.
+\end{lstlisting}
+\begin{tabularx}{\linewidth}{@{}p{2.85in}Y@{}}
+\toprule
+\textbf{Markdown syntax} & \textbf{Purpose}\\ \midrule
+\verb|# Title| or \verb|#### Title| & Main heading or smaller heading\\
+\verb|**Important**| & Bold text\\
+\verb|[Notebook](01-Introduction.ipynb)| & Relative link to a notebook\\
+\verb|$x^2+y^2=1$| & Inline mathematics\\
+\verb|$$ ... $$| & Displayed mathematics\\
+\bottomrule
+\end{tabularx}
+\smallskip
+Preview with \key{Ctrl+Shift+V}. Save, stage, commit (for example, \key{Update portfolio homepage}), and sync. Refresh GitHub to see your updated homepage.
+\note{Two READMEs, two purposes.}{Your profile README introduces you. Your project README introduces a particular repository. Each repository may have its own README.}
+\newpage
+\sect{9. VS Code keyboard shortcuts (Windows)}
+\begin{tabularx}{\linewidth}{@{}p{2.25in}Y@{}}
+\toprule
+\textbf{Shortcut} & \textbf{Action}\\ \midrule
+\key{Ctrl+Shift+P} & Open Command Palette (search for commands).\\
+\key{Ctrl+K}, then \key{Ctrl+O} & Open a folder (two successive key combinations).\\
+\key{Ctrl+Shift+E} & Show Explorer and project files.\\
+\key{Ctrl+Shift+G} & Show Source Control.\\
+\key{Ctrl+Shift+X} & Open Extensions.\\
+\key{Ctrl+Shift+V} & Preview the active Markdown file.\\
+\key{Ctrl+S} & Save the current file.\\
+\key{Ctrl+K}, then \key{S} & Save all files.\\
+\key{Ctrl+A} & Select all text in the active text editor.\\
+\key{Ctrl+Enter} & Commit when focused in the Source Control message box.\\
+\key{Shift+Enter} & Run the selected notebook cell and advance.\\
+\bottomrule
+\end{tabularx}
+\sect{10. Troubleshooting}
+\begin{tabularx}{\linewidth}{@{}p{2.0in}Y@{}}
+\toprule
+\textbf{What you see} & \textbf{What to do}\\ \midrule
+A white dot by the file tab & Save the file first. Git detects changes on disk.\\
+Changes panel is empty & Expand Changes; confirm you opened the correct repository. Use the refresh icon in Source Control.\\
+Commit is disabled & Save and stage the intended file, then enter a commit message.\\
+Git: Clone is unavailable & Check Git installation with \key{git --version}; restart VS Code if needed.\\
+Notebook is not on GitHub & Check for outgoing commits, sync, and refresh the browser.\\
+Still unsure? & Open Terminal $\to$ New Terminal and run \key{git status}. It reports the state without changing files.\\
+\bottomrule
+\end{tabularx}
+\sect{11. Responsible sharing}
+Keep passwords, API keys, grades, answer keys, identifiable student information, and restricted materials out of repositories. Public repositories can be viewed by anyone. Use PLATO for graded submissions unless your instructor specifies another process. A private repository is not a substitute for proper handling of sensitive data.
+\subsect{Your everyday routine}
+\begin{center}
+\textbf{Open existing folder $\to$ Edit and run $\to$ Save $\to$ Stage $\to$ Commit $\to$ Sync}
+\end{center}
+\subsect{Further reading}
+{\small Official guides: \href{https://docs.github.com/en/get-started/start-your-journey/creating-a-repository-for-your-project-on-github}{Creating a repository} \;\textbullet\; \href{https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme}{Profile README} \;\textbullet\; \href{https://code.visualstudio.com/docs/sourcecontrol/overview}{VS Code Source Control} \;\textbullet\; \href{https://code.visualstudio.com/docs/sourcecontrol/staging-commits}{Staging and committing} \;\textbullet\; \href{https://code.visualstudio.com/docs/sourcecontrol/repos-remotes}{Repositories and remotes} \;\textbullet\; \href{https://code.visualstudio.com/docs/datascience/jupyter-notebooks}{Jupyter in VS Code}.}
+\end{document}

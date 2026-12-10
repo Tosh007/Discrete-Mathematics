@@ -51,6 +51,22 @@ Throughout the course, we will:
 - Construct rigorous mathematical proofs.
 - Communicate mathematical findings effectively.
 
+
+## Getting Started
+
+## Getting Started
+
+The following resources will help you establish your
+mathematical computing environment.
+
+- [GitHub & VS Code: A Practical Guide](Resources/MTH253_GitHub_VSCode_Guide.pdf)
+- [LaTeX Source File](Resources/MTH253_GitHub_VSCode_Guide.tex)
+The following resources will help you establish your
+mathematical computing environment.
+
+- [GitHub & VS Code: A Practical Guide](Resources/MTH253_GitHub_VSCode_Guide.pdf)
+- [LaTeX Source File](Resources/MTH253_GitHub_VSCode_Guide.tex)
+
 ## Computational Toolkit
 
 | Tool | Purpose |
